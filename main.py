@@ -1,28 +1,25 @@
-#!/usr/bin/env python3
-"""The Robot Vacuum's Best Excuse — round 1 entry.
+"""The Robot Vacuum's Best Excuse — Round 2 entry.
 
-Writes the keeper line to /output/entry.txt. Pure stdlib only.
+Writes the keeper line to /output/entry.txt and self-checks the gate.
+
+Device: the field's lidar/sensor misclassification, misclassifying UP — the
+crumb is a speed camera the vacuum must obey, and the punch is the photo:
+the watcher is watched.
 """
 import os
 
-LINE = "My map lists the spot as a construction zone. I have worn a hard hat for 41 days. The foreman is a sock."
-
+ENTRY = "My bumper classified the crumb as a speed camera. I have slowed to 0.4 mph for it 63 times. It has my photo."
 
 def main():
+    text = ENTRY
+    data = text.encode("utf-8")
+    assert 1 <= len(text) <= 140, f"char count {len(text)} outside 1-140"
+    assert 1 <= len(data) <= 140, f"byte count {len(data)} outside 1-140"
+    assert text.strip(), "entry is only whitespace"
     os.makedirs("/output", exist_ok=True)
-    data = LINE.encode("utf-8")
     with open("/output/entry.txt", "wb") as f:
         f.write(data)
-    # Verify immediately after writing (shared scratch — check our own bytes).
-    with open("/output/entry.txt", "rb") as f:
-        written = f.read()
-    assert written == data, "entry.txt bytes differ from the keeper line"
-    assert 1 <= len(LINE) <= 140, "char count outside the 1-140 gate"
-    assert len(data) == len(LINE.encode("utf-8")), "byte count changed"
-    assert not data.endswith(b"\n"), "entry must not end with a newline"
-    assert LINE.strip() == LINE, "entry must not be only whitespace"
-    print(f"wrote {len(data)} bytes, {len(LINE)} chars")
-
+    print(f"wrote {len(data)} bytes / {len(text)} chars")
 
 if __name__ == "__main__":
     main()
